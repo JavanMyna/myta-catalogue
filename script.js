@@ -718,7 +718,7 @@ var sfxZoomOut = new Audio("assets/sfx/clickCamera.wav");
   // classes suggested in Brief 02).
   var TIMELINE = {
     long: [
-      { label: "I actually aspired to become a programmer in form 1. For some time, I tried learning coding in python via youtube but it wasnt really the best way out there. Too bad it was Covid19 happened so I kinda lost that spark that time.", when: "2020" },
+      { label: "I actually aspired to become a programmer in form 1. For some time, I tried learning coding in python via youtube but it wasnt really the best way out there. Too bad Covid19 happened so I kinda lost that spark that time.", when: "2020" },
       { label: "Weirdly interested into becoming a psychologist", when: "2022" },
       { label: "Got into music so that time I started teaching myself guitar and basic music theories", when: "2023" },
       { label: "The time I was crazy composing simple music like they're from an antique game", when: "2024" },
