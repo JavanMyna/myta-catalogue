@@ -128,6 +128,11 @@ var sfxZoomOut = new Audio("assets/sfx/clickCamera.wav");
   // must stay silent. Flipped by audioDirector (section 9b); gates
   // startRoomTone() and startOst() so no queued audio can sneak back in.
   var videoSuppressed = false;
+  // Intro-player handover state. introPending covers the VCR-insert window
+  // (the bar is visible but must ignore presses until Dazed starts);
+  // ostInControl means Dazed currently owns the bar's play/pause button.
+  var introPending = false;
+  var ostInControl = false;
 
   // Smooth volume ramp (requestAnimationFrame). targetVol is the goal,
   // onDone fires once the ramp completes. Used for room-tone fades.
@@ -294,6 +299,7 @@ var sfxZoomOut = new Audio("assets/sfx/clickCamera.wav");
     if (entryStarted) return;
     entryStarted = true;
     audioUnlocked = true;   // room-tone bed may now start when the site is idle
+    introPending = true;    // ignore bar presses until Dazed actually starts
 
     // The music bar is always visible from the moment the visitor enters —
     // it no longer waits for the OST to end and never hides again.
@@ -386,6 +392,7 @@ var sfxZoomOut = new Audio("assets/sfx/clickCamera.wav");
 
   // Start the background OST once, not looped.
   function startOst() {
+    introPending = false;   // VCR insert is over; bar may act again
     if (!ost) return;
     // Don't start over a YouTube video, or over music the visitor already
     // started from the always-visible bar during the VCR intro. The OST is
@@ -432,6 +439,9 @@ var sfxZoomOut = new Audio("assets/sfx/clickCamera.wav");
   // track), the shuffle player should appear so the user can keep listening.
   if (ost) {
     ost.addEventListener("ended", function () {
+      ostInControl = false;
+      introPending = false;
+      resetPlayerIdle();
       showShufflePlayer();
     });
   }
@@ -896,13 +906,40 @@ var sfxZoomOut = new Audio("assets/sfx/clickCamera.wav");
   var shufflePos = 0;             // current position in shuffleOrder
   var shuffleShowing = false;
 
+  // While the one-time OST owns the bar, mirror its state so Play/pause acts
+  // on Dazed instead of starting a second track.
+  function syncOstPlayerState() {
+    if (!ostInControl) return;
+    var playing = ost && !ost.paused;
+    if (shufflePlayBtn) shufflePlayBtn.textContent = playing ? "pause" : "play";
+    if (shuffleLabel) shuffleLabel.textContent = (playing ? "now playing: " : "paused: ") + "Dazed";
+  }
+  // Back to the neutral bar: the shuffle has not started yet.
+  function resetPlayerIdle() {
+    if (!shufflePlayer) return;
+    shufflePlayer.classList.remove("is-stopped");
+    if (shufflePlayBtn) shufflePlayBtn.textContent = "play";
+    if (shuffleLabel) shuffleLabel.textContent = "shuffle";
+  }
+  if (ost) {
+    ost.addEventListener("play", function () {
+      ostInControl = true;
+      introPending = false;
+      syncOstPlayerState();
+    });
+    ost.addEventListener("pause", syncOstPlayerState);
+  }
+
   function showShufflePlayer() {
     if (shuffleShowing || !shufflePlayer) return;
     shuffleShowing = true;
     // Build the shuffle order once, on entry.
     shuffleOrder = [];
     var songs = window.SONGS || [];
-    for (var i = 0; i < songs.length; i++) shuffleOrder.push(i);
+    // Dazed is the one-time OST, not a shuffle track — never queue it.
+    for (var i = 0; i < songs.length; i++) {
+      if (songs[i].id !== "dazed") shuffleOrder.push(i);
+    }
     // Fisher-Yates shuffle: pick a random element and swap, for each position.
     for (var j = shuffleOrder.length - 1; j > 0; j--) {
       var k = Math.floor(Math.random() * (j + 1));
@@ -955,16 +992,23 @@ var sfxZoomOut = new Audio("assets/sfx/clickCamera.wav");
   }
 
   function shuffleToggle() {
+    if (introPending) return;             // VCR insert: ignore presses
+    if (ostInControl && ost) {            // Dazed owns the bar: pause/resume it
+      if (ost.paused) playSafely(ost); else ost.pause();
+      return;
+    }
     if (shuffleAudio.paused) shufflePlay(); else shufflePause();
   }
 
   function shuffleNext() {
+    if (introPending || ostInControl) return;
     shufflePos = (shufflePos + 1) % shuffleOrder.length;
     shuffleLoad();
     shufflePlay();
   }
 
   function shufflePrev() {
+    if (introPending || ostInControl) return;
     shufflePos = (shufflePos - 1 + shuffleOrder.length) % shuffleOrder.length;
     shuffleLoad();
     shufflePlay();
@@ -1006,6 +1050,10 @@ var sfxZoomOut = new Audio("assets/sfx/clickCamera.wav");
         if (!ost.paused) ost.pause();
         try { ost.currentTime = 0; } catch (e) {}  // STOP, not pause
       }
+      // A video interruption ends the OST's ownership: after releaseVideo
+      // the bar returns to idle and Play starts the shuffle, not Dazed.
+      ostInControl = false;
+      introPending = false;
       if (shuffleAudio && !shuffleAudio.paused) shuffleAudio.pause();
       if (musicPanel) {
         var tracks = musicPanel.querySelectorAll("audio");
@@ -1021,7 +1069,7 @@ var sfxZoomOut = new Audio("assets/sfx/clickCamera.wav");
       // If the visitor already restarted music manually mid-video, leave
       // the bar and the bed alone.
       if (activeAudio.size === 0) {
-        setPlayerStoppedUI(false);       // stays "stopped"; hint -> press play
+        resetPlayerIdle();               // idle "shuffle / play" after video close
         startRoomTone();                 // only the idle bed may come back
       }
     }
