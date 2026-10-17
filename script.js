@@ -1001,8 +1001,15 @@ var sfxZoomOut = new Audio("assets/sfx/clickCamera.wav");
   }
 
   function shuffleNext() {
-    if (introPending || ostInControl) return;
-    shufflePos = (shufflePos + 1) % shuffleOrder.length;
+    if (introPending) return;             // VCR insert: don't skip anything
+    if (ostInControl) {                   // Next skips Dazed into the shuffle
+      ostInControl = false;               // clear BEFORE pause (pause listener no-ops)
+      if (ost) ost.pause();               // hard stop — no fade, no overlap
+      // Leave shufflePos at 0 so this lands on the same first track as
+      // pressing Play after Dazed ends naturally.
+    } else {
+      shufflePos = (shufflePos + 1) % shuffleOrder.length;
+    }
     shuffleLoad();
     shufflePlay();
   }

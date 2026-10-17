@@ -16,7 +16,7 @@ https://javanmyna.fyi
 
 The homepage is a single photo of my desk/shelf. Objects in the photo are wired up as invisible clickable hotspots — the laptop opens Projects, the sketchbook opens Drawings, the camera opens a photo gallery, and so on. Click the light switch to turn the room lights on; most hotspots stay dim until you do.
 
-Enter through a click-to-start splash screen (browsers block autoplay audio until a user gesture) — this triggers a VCR insert sound effect, followed by a one-time background OST that fades into a shuffle music player once you start browsing tracks.
+Enter through a click-to-start splash screen (browsers block autoplay audio until a user gesture) — this triggers a VCR insert sound effect, followed by a one-time background OST (Dazed). The player bar tracks the OST while it plays (its button pauses/resumes it, and Next skips it into the shuffle), then returns to idle when Dazed ends and a quiet room-tone loop takes over. Pressing Play after that starts the shuffle, which never includes Dazed.
 
 ## Features
 
@@ -66,7 +66,7 @@ myta-catalogue/
     ├── misc/               # room photo, corkboard, devlog + project images
     ├── credits/            # credit images
     ├── music/              # OST + tracks
-    ├── sfx/                # VCR insert sound effect
+    ├── sfx/                # VCR insert, UI clicks, ambient room-tone loop
     ├── art/                # drawings/sketchbook images
     └── photography/
         ├── cats/
