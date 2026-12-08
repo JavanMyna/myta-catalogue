@@ -830,6 +830,7 @@ audio {
   margin: 6px 0 10px;
 }
 .project-links { display: flex; gap: 10px; flex-wrap: wrap; }
+.project-more ~ .project-links { margin-top: 10px; }
 .project-link {
   font-family: var(--font-head);
   font-size: 9px;
