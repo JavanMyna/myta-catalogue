@@ -741,6 +741,8 @@ var sfxZoomOut = new Audio("assets/sfx/clickCamera.wav");
       { label: "I had a lot of ideas and I utilized AI to make it into a reality.", when: "2026 July" },
       { label: "Earlier this month, I helped out my friend on his MChan project to create Miya which is a moderating system that flags messages that shouldnt be in a forum yeah", when: "2026 August" },
       { label: "Currently enrolled in USM for CS Intelligent Computing woooha", when: "2026 September" },
+      { label: "Joined GDGoC USM and Computer Science Society as a Technical Department member", when: "2026 October" },
+      { label: "Helped develop and maintain the GameFest TETR.IO Showdown tournament website with GDGoC USM", when: "2026 November" },
     ]
   };
 
