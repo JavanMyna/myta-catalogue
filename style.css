@@ -18,7 +18,7 @@
   --room-max: 620px;                          /* how wide the room image is allowed to get */
 
   /* Hidden details: 0 = invisible, 1 = solid. Keep the mark clearer than the notes. */
-  --notes-opacity: 0.05;   /* tribal note pattern behind the room */
+  --notes-opacity: 0.09;   /* handwritten notes behind the room */
   --mark-opacity: 0.25;    /* the "<." at the end of the player bar */
 
   /* Passion Timeline tokens: the rail's center x, the vertical gap between
@@ -78,18 +78,17 @@ body::before {
   z-index: 0;
 }
 
-/* Rings of musical notes around the room, drawn like tattoo markings.
+/* Straight rows of handwritten musical notes behind the room.
    Its own layer (not a second background on ::before) so one opacity value
-   can fade the whole pattern without fading the glow. Same z-index as the
-   glow but later in the page, so it lands above the glow and below #stage.
-   115vmax = 115% of the screen's longer side, so the rings reach the corners
-   on both wide and tall screens. The 24px lifts their center to match the
-   room, which sits slightly high because #stage has more padding below it. */
+   can fade the notes without fading the glow. Same z-index as the glow but
+   later in the page, so it lands above the glow and below #stage.
+   The SVG is one tile that repeats. 65vmax = 65% of the screen's longer
+   side, so the writing is smaller on phones; change it to resize the notes. */
 body::after {
   content: "";
   position: fixed;
   inset: 0;
-  background: url("assets/misc/notes-pattern.svg") center calc(50% - 24px) / 115vmax no-repeat;
+  background: url("assets/misc/notes-pattern.svg") center / 65vmax;
   opacity: var(--notes-opacity);
   pointer-events: none;
   z-index: 0;
