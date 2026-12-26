@@ -17,6 +17,10 @@
   --font-body: "Pixelify Sans", monospace;    /* readable pixel font: body text */
   --room-max: 620px;                          /* how wide the room image is allowed to get */
 
+  /* Hidden details: 0 = invisible, 1 = solid. Keep the mark clearer than the notes. */
+  --notes-opacity: 0.05;   /* tribal note pattern behind the room */
+  --mark-opacity: 0.25;    /* the "<." at the end of the player bar */
+
   /* Passion Timeline tokens: the rail's center x, the vertical gap between
      entries, and the three-tier type scale (section header / story entry /
      date). Prefixed + timeline-only selectors, so other panels that reuse
@@ -70,6 +74,23 @@ body::before {
   position: fixed;
   inset: 0;
   background: radial-gradient(circle at 50% 40%, #1a0606 0%, #000 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Rings of musical notes around the room, drawn like tattoo markings.
+   Its own layer (not a second background on ::before) so one opacity value
+   can fade the whole pattern without fading the glow. Same z-index as the
+   glow but later in the page, so it lands above the glow and below #stage.
+   115vmax = 115% of the screen's longer side, so the rings reach the corners
+   on both wide and tall screens. The 24px lifts their center to match the
+   room, which sits slightly high because #stage has more padding below it. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url("assets/misc/notes-pattern.svg") center calc(50% - 24px) / 115vmax no-repeat;
+  opacity: var(--notes-opacity);
   pointer-events: none;
   z-index: 0;
 }
@@ -960,6 +981,13 @@ audio {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+/* Hidden "<." at the right edge. Decoration only: no clicks, no selecting. */
+.shuffle-mark {
+  flex-shrink: 0;                /* long song titles get cut, never this */
+  opacity: var(--mark-opacity);
+  pointer-events: none;
+  user-select: none;
 }
 
 /* "Stopped" state (JS toggles .is-stopped): a YouTube embed killed the

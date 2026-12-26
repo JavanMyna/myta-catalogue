@@ -1,0 +1,429 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1000 -1000 2000 2000" fill="#ccc" stroke="none">
+  <!-- Background pattern behind the room (style.css, body::after).
+       Rings of musical notes, always in this order, looping:
+         A A# B C C# D D# E F F# G G#
+       Letters are drawn as paths because web fonts don't load inside a
+       background image. Everything is plain light grey here: how faint it looks
+       is set in style.css with the notes-opacity variable.
+
+       How it is built: each shape is drawn once in <defs>, then placed around
+       the center with <use>. "row" groups hold the 12 notes once, and are
+       repeated to close the ring. Rows come in mirrored pairs, foot to foot:
+       the outer one reads clockwise, the inner one counter-clockwise. -->
+  <defs>
+    <path id="A" d="M3,-41 2.1,-39.7 1,-37.9 -0.2,-35.7 -1.6,-33.3 -3.1,-30.6 -4.6,-27.8 -6.2,-24.9 -7.9,-21.5 -9.6,-17.5 -10.8,-13 -11.9,-8.4 -12.8,-4.2 -13.6,-0.6 -14,2 -12.5,-0.2 -10.7,-3.4 -8.6,-7.2 -6.4,-11.3 -4.2,-15.4 -2.9,-19.6 -1.8,-23.1 -0.9,-26.3 -0.1,-29.4 0.8,-32.3 1.5,-35 2.2,-37.4 2.7,-39.4 3,-41zM-3,-39 -2.8,-37.1 -2.3,-34.7 -1.7,-31.8 -0.9,-28.6 -0.1,-25.2 0.8,-21.9 1.6,-18.6 2.8,-15.3 4.8,-11.9 6.9,-8.3 8.9,-4.8 10.9,-1.6 12.6,1.1 14,3 13.8,0.7 13.2,-2.5 12.5,-6.2 11.7,-10.2 10.8,-14.2 9.8,-18.1 8.4,-21.4 6.7,-24.3 4.9,-27.3 3.1,-30.3 1.3,-33 -0.4,-35.5 -1.8,-37.5 -3,-39zM-13,-9 -11.7,-9 -10,-9.2 -8.1,-9.5 -5.9,-9.8 -3.7,-10.1 -1.5,-10.4 0.4,-11 2.4,-11.5 4.7,-12 7.1,-12.5 9.6,-12.9 11.8,-13.3 13.6,-13.6 15,-14 13.6,-14.2 11.7,-14.5 9.5,-14.7 7,-14.9 4.5,-15 2,-15.1 -0.4,-15 -2.6,-14.7 -4.8,-13.8 -6.9,-12.7 -8.8,-11.7 -10.5,-10.6 -12,-9.7 -13,-9z"/>
+    <path id="B" d="M-9,-41 -9.3,-39.1 -9.5,-36.5 -9.7,-33.4 -9.9,-30.1 -10.1,-26.6 -10.4,-23.2 -10.8,-20 -10.8,-16.7 -10.5,-12.9 -10.2,-8.9 -9.9,-5 -9.7,-1.3 -9.4,1.7 -9,4 -8.2,1.9 -7.2,-1.1 -6.2,-4.6 -5.2,-8.4 -4.2,-12.4 -3.4,-16.3 -3.2,-20 -3.8,-23.5 -4.6,-27.1 -5.5,-30.5 -6.4,-33.8 -7.4,-36.8 -8.2,-39.2 -9,-41zM-14,-36 -12,-35.5 -9.2,-35.1 -5.9,-34.7 -2.5,-34.2 0.8,-33.7 3.5,-33.1 5.1,-32.4 5.8,-31.8 6.3,-31.2 6.5,-30.6 6.7,-30.1 6.9,-29.6 7,-29.1 7,-28.7 6.4,-27.8 4.8,-26.6 2.7,-25.1 0.4,-23.6 -1.8,-22.2 -3.7,-21 -5,-20 -3.4,-20.2 -1.2,-20.7 1.4,-21.3 4.2,-22 6.8,-22.9 9.2,-23.9 11,-25.3 12.2,-27.2 12.8,-29.2 12.9,-31.3 12.2,-33.4 10.9,-35.2 9.1,-36.6 6.9,-37.6 4.3,-38 1.1,-38 -2.4,-37.7 -5.9,-37.3 -9.3,-36.8 -12,-36.4 -14,-36zM-6,-21 -4.5,-20.4 -2.2,-19.8 0.4,-19.1 3.1,-18.4 5.6,-17.6 7.5,-16.7 8.4,-15.9 8.9,-15 9.4,-13.7 9.6,-12.3 9.6,-11 9.3,-10.1 9,-9.6 8.8,-9.1 7.3,-8 4.3,-6.6 0.3,-5.1 -4,-3.6 -8.1,-2.3 -11.6,-1.1 -14,0 -11.4,0.1 -7.7,0.1 -3.3,-0 1.3,-0.3 5.8,-0.8 9.8,-1.6 13.2,-2.9 15.7,-5.4 16.7,-8.4 16.7,-11.4 16,-14 14.9,-16.4 13.5,-18.4 11.6,-20.1 9.3,-21.1 6.5,-21.6 3.6,-21.7 0.6,-21.6 -2.1,-21.4 -4.4,-21.2 -6,-21z"/>
+    <path id="C" d="M13,-29 12.4,-30 11.6,-31.5 10.6,-33.3 9.4,-35.1 7.9,-36.8 6.2,-38.1 4,-38.7 1.7,-38.5 -0.7,-37.9 -3.2,-36.9 -5.7,-35.5 -8.1,-33.8 -10.3,-31.8 -12,-29.5 -13.2,-26.8 -14.1,-23.8 -14.6,-20.7 -14.7,-17.4 -14.1,-14.3 -13.3,-11.3 -12.2,-8.6 -10.6,-6.2 -8.7,-4.1 -6.5,-2.2 -4.2,-0.6 -1.8,0.7 0.5,1.5 2.9,1.9 5.3,1.3 7.3,0 9.1,-1.7 10.7,-3.5 12.1,-5.4 13.2,-6.9 14,-8 12.8,-7.3 11.3,-6.2 9.5,-4.8 7.6,-3.5 5.8,-2.4 4.2,-1.9 3.1,-1.9 1.9,-2.4 0.4,-3.3 -1.2,-4.6 -2.8,-6.3 -4.1,-8 -5.2,-9.8 -5.8,-11.4 -6.2,-13.2 -6.4,-15.4 -6.3,-17.8 -6.5,-20.3 -6.5,-22.7 -6.3,-24.9 -6,-26.5 -5.3,-28 -4.1,-29.6 -2.5,-31.3 -0.8,-32.7 1.1,-34 2.8,-34.8 4,-35.3 5,-35.3 6.3,-34.7 7.8,-33.6 9.4,-32.2 10.8,-30.9 12,-29.7 13,-29zM-7,-19 -11.7,-21.5 -17,-21 -12.3,-18.5 -7,-19z"/>
+    <path id="D" d="M-9,-41 -9.3,-39.1 -9.5,-36.5 -9.6,-33.4 -9.7,-30.1 -9.9,-26.6 -10.2,-23.2 -10.6,-20 -10.6,-16.7 -10.3,-12.9 -10,-8.9 -9.8,-4.9 -9.6,-1.3 -9.4,1.7 -9,4 -8.2,1.9 -7.3,-1.1 -6.3,-4.6 -5.3,-8.4 -4.4,-12.4 -3.6,-16.4 -3.4,-20 -4,-23.5 -4.8,-27 -5.6,-30.5 -6.5,-33.8 -7.5,-36.7 -8.3,-39.2 -9,-41zM-15,-36 -13.1,-35.4 -10.4,-34.9 -7.2,-34.3 -3.8,-33.6 -0.7,-32.8 1.9,-31.8 3.5,-30.8 4.5,-29.5 5.4,-27.9 6.1,-26 6.6,-24 6.8,-21.9 6.8,-19.9 6.8,-18.2 6.9,-16.5 6.7,-14.7 6.3,-12.7 5.6,-10.8 4.8,-9.1 3.8,-7.5 2.6,-6.2 0.9,-5 -1.6,-3.9 -4.6,-3 -7.7,-2.1 -10.7,-1.3 -13.2,-0.7 -15,0 -13.1,0.1 -10.5,0.2 -7.4,0.3 -4,0.2 -0.6,-0.1 2.6,-0.7 5.4,-1.8 7.7,-3.5 9.7,-5.4 11.4,-7.7 12.8,-10.1 13.9,-12.6 14.7,-15.2 15.2,-17.8 15,-20.5 14.5,-23.3 13.6,-26 12.4,-28.7 10.8,-31.2 8.9,-33.4 6.5,-35.2 3.5,-36.4 0.1,-36.8 -3.5,-36.9 -7,-36.8 -10.3,-36.5 -13,-36.2 -15,-36z"/>
+    <path id="E" d="M-4,-40 -5.1,-38.4 -6.4,-36.2 -8,-33.5 -9.5,-30.5 -11,-27.2 -12.2,-23.7 -13,-20.1 -12.8,-16.3 -11.7,-12.5 -10.3,-8.6 -8.9,-5 -7.4,-1.7 -6.1,1 -5,3 -4.8,0.8 -4.8,-2.3 -4.9,-5.8 -5.1,-9.7 -5.1,-13.5 -4.9,-17 -5,-19.9 -5.2,-22.7 -5.2,-25.9 -4.9,-29.2 -4.6,-32.5 -4.2,-35.5 -4,-38 -4,-40zM-12,-33 -10.6,-32.8 -8.6,-32.7 -6.4,-32.7 -4,-32.7 -1.6,-32.6 0.4,-33.2 2,-33.6 3.5,-33.8 5.3,-33.8 7.1,-33.7 8.9,-33.4 10.5,-33.2 11.9,-33 13,-33 12.1,-33.6 11,-34.4 9.6,-35.4 7.9,-36.3 6.1,-37.2 4.1,-37.9 2,-38.4 -0.3,-38.5 -2.8,-38.4 -5.1,-37.3 -7.3,-36.1 -9.2,-34.9 -10.9,-33.9 -12,-33zM-9,-19 -7.9,-18.4 -6.4,-17.9 -4.6,-17.3 -2.7,-17.1 -1,-17.6 0.6,-18 1.9,-18.3 3,-18.4 4.2,-18.4 5.3,-18.3 6.4,-18.2 7.5,-18.1 8.3,-18 9,-18 8.5,-18.4 7.8,-19 7,-19.6 6,-20.2 4.8,-20.8 3.5,-21.3 2.1,-21.7 0.5,-22 -1.4,-22.2 -3.3,-22.4 -5.1,-21.7 -6.7,-20.7 -8.1,-19.8 -9,-19zM-12,-2 -10.7,-1.4 -9,-0.7 -6.9,0 -4.6,0.7 -2.2,1.3 0.2,1.2 2.4,0.7 4.5,-0.1 6.5,-1.1 8.4,-2.2 10.2,-3.3 11.8,-4.3 13.1,-5.2 14,-6 12.8,-6 11.2,-5.8 9.4,-5.5 7.4,-5.1 5.3,-4.9 3.4,-4.7 1.6,-4.7 -0.2,-4.8 -2.3,-4.7 -4.6,-4.1 -6.8,-3.6 -8.9,-3.1 -10.7,-2.6 -12,-2z"/>
+    <path id="F" d="M-4,-40 -5.1,-38.4 -6.3,-36.2 -7.6,-33.6 -9.1,-30.5 -10.4,-27.3 -11.7,-23.8 -12,-20.3 -11.6,-16.5 -11,-12.4 -10.3,-8.2 -9.4,-4.1 -8.5,-0.4 -7.7,2.7 -7,5 -6.5,2.7 -6.2,-0.5 -5.8,-4.3 -5.5,-8.4 -5.1,-12.6 -4.6,-16.4 -4,-19.7 -3.6,-22.8 -3.8,-26 -3.8,-29.4 -3.7,-32.6 -3.7,-35.6 -3.8,-38.1 -4,-40zM-13,-33 -11.5,-32.7 -9.4,-32.6 -7,-32.6 -4.4,-32.6 -2,-32.5 0.2,-33 1.9,-33.4 3.6,-33.5 5.5,-33.4 7.4,-33.1 9.4,-32.8 11.2,-32.4 12.8,-32.1 14,-32 13.1,-32.8 11.8,-33.7 10.3,-34.8 8.5,-36 6.5,-37.1 4.4,-38 2.1,-38.6 -0.4,-38.8 -3.1,-38.7 -5.6,-37.5 -7.9,-36.3 -10,-35 -11.8,-33.9 -13,-33zM-9,-19 -7.9,-18.5 -6.4,-18 -4.6,-17.5 -2.8,-17.1 -1.1,-17.5 0.5,-17.9 1.8,-18.1 3,-18.2 4.3,-18 5.6,-17.8 6.9,-17.5 8.2,-17.3 9.2,-17.1 10,-17 9.4,-17.6 8.6,-18.2 7.6,-19 6.5,-19.8 5.2,-20.6 3.8,-21.3 2.2,-21.9 0.5,-22.2 -1.4,-22.4 -3.4,-22.5 -5.2,-21.6 -6.8,-20.7 -8.1,-19.8 -9,-19z"/>
+    <path id="G" d="M12,-31 11.4,-31.9 10.5,-33.1 9.5,-34.5 8.2,-36 6.7,-37.3 4.9,-38.3 2.8,-38.7 0.7,-38.4 -1.5,-37.7 -3.8,-36.7 -6.2,-35.4 -8.4,-33.7 -10.4,-31.7 -12.1,-29.4 -13.2,-26.7 -14,-23.8 -14.6,-20.6 -14.5,-17.4 -13.9,-14.3 -13.1,-11.4 -12.1,-8.8 -10.6,-6.4 -8.8,-4.3 -6.7,-2.5 -4.6,-1 -2.4,0.2 -0.3,1.1 1.7,1.6 3.7,1.4 5.5,0.6 7,-0.5 8.3,-1.8 9.5,-3.1 10.4,-4.2 11,-5 10.1,-4.6 8.8,-3.9 7.4,-3 5.9,-2.2 4.5,-1.6 3.2,-1.4 2.3,-1.6 1.2,-2.2 -0.2,-3.3 -1.7,-4.6 -3.2,-6.2 -4.4,-7.9 -5.4,-9.6 -5.9,-11.2 -6.2,-13.1 -6.4,-15.3 -6.3,-17.8 -6.3,-20.3 -6.4,-22.8 -6.2,-24.9 -5.9,-26.6 -5.3,-28 -4.3,-29.6 -2.9,-31.2 -1.3,-32.6 0.4,-33.9 1.9,-34.8 3.2,-35.3 4.1,-35.4 5.4,-35.1 6.9,-34.3 8.4,-33.4 9.8,-32.4 11,-31.5 12,-31zM-1,-16 -0.3,-15.9 0.7,-15.9 1.7,-15.9 2.9,-16 4.1,-16 5.2,-15.9 6.1,-15.7 7.2,-15.6 8.5,-15.9 10,-16.1 11.5,-16.3 12.9,-16.5 14.1,-16.7 15,-17 14.2,-17.5 13.2,-18.1 11.9,-18.7 10.4,-19.4 8.9,-19.9 7.3,-20.4 5.9,-20.3 4.5,-19.8 3.2,-19.2 2.1,-18.5 1.1,-17.8 0.2,-17.1 -0.5,-16.5 -1,-16zM11,-19 10.5,-18 10,-16.7 9.5,-15.1 8.9,-13.4 8.4,-11.6 8.6,-9.9 8.8,-8.2 8.8,-6.4 8.8,-4.3 8.8,-2.1 8.8,0.1 8.8,2.1 8.9,3.8 9,5 9.5,3.9 10.1,2.3 10.8,0.4 11.5,-1.7 12.2,-3.8 12.8,-5.9 13.2,-7.8 13.6,-9.7 13.9,-11.6 13.4,-13.5 12.8,-15.2 12.1,-16.8 11.6,-18 11,-19z"/>
+    <path id="sharp" d="M-2.5,-9 -4.5,-0.1 -4,9 -2,0.1 -2.5,-9zM4,-9 2,-0.1 2.5,9 4.5,0.1 4,-9zM-8,-1 0.3,-1.6 8,-5 -0.3,-4.4 -8,-1zM-8,5.5 0.3,4.9 8,1.5 -0.3,2.1 -8,5.5z"/>
+    <g id="As"><use href="#A" x="-5"/><use href="#sharp" x="16" y="-32"/></g>
+    <g id="Cs"><use href="#C" x="-5"/><use href="#sharp" x="16" y="-32"/></g>
+    <g id="Ds"><use href="#D" x="-5"/><use href="#sharp" x="16" y="-32"/></g>
+    <g id="Fs"><use href="#F" x="-5"/><use href="#sharp" x="16" y="-32"/></g>
+    <g id="Gs"><use href="#G" x="-5"/><use href="#sharp" x="16" y="-32"/></g>
+    <!-- small marks that sit between the notes -->
+    <path id="thorn" d="M0,-34 L3,-15 0,-9 -3,-15z M0,-5 L2,-2 0,1 -2,-2z"/>
+    <path id="tri" d="M0,-30 L6,-17 0,-20 -6,-17z M0,-15 L1.6,-7 0,0 -1.6,-7z"/>
+    <g id="dots"><circle cy="-28" r="1.8"/><circle cy="-18" r="2.8"/><circle cy="-8" r="1.8"/></g>
+    <!-- border shapes -->
+    <path id="fang" d="M-13,0 Q-4,-6 0,-30 Q4,-6 13,0 Q0,-6 -13,0z"/>
+    <path id="spear" d="M0,-62 L6,-36 2,-26 0,-6 -2,-26 -6,-36z M-12,-30 Q-5,-24 -3,-8 Q-9,-16 -12,-30z M12,-30 Q5,-24 3,-8 Q9,-16 12,-30z"/>
+    <path id="chev" d="M-12,0 L0,-14 12,0 0,-8z"/>
+    <g id="row1-out">
+      <use href="#A" transform="rotate(3.75) translate(0 -420) scale(0.86)"/>
+      <use href="#thorn" transform="rotate(7.5) translate(0 -420) scale(0.86)"/>
+      <use href="#As" transform="rotate(11.25) translate(0 -420) scale(0.86)"/>
+      <use href="#dots" transform="rotate(15) translate(0 -420) scale(0.86)"/>
+      <use href="#B" transform="rotate(18.75) translate(0 -420) scale(0.86)"/>
+      <use href="#tri" transform="rotate(22.5) translate(0 -420) scale(0.86)"/>
+      <use href="#C" transform="rotate(26.25) translate(0 -420) scale(0.86)"/>
+      <use href="#thorn" transform="rotate(30) translate(0 -420) scale(0.86)"/>
+      <use href="#Cs" transform="rotate(33.75) translate(0 -420) scale(0.86)"/>
+      <use href="#dots" transform="rotate(37.5) translate(0 -420) scale(0.86)"/>
+      <use href="#D" transform="rotate(41.25) translate(0 -420) scale(0.86)"/>
+      <use href="#tri" transform="rotate(45) translate(0 -420) scale(0.86)"/>
+      <use href="#Ds" transform="rotate(48.75) translate(0 -420) scale(0.86)"/>
+      <use href="#thorn" transform="rotate(52.5) translate(0 -420) scale(0.86)"/>
+      <use href="#E" transform="rotate(56.25) translate(0 -420) scale(0.86)"/>
+      <use href="#dots" transform="rotate(60) translate(0 -420) scale(0.86)"/>
+      <use href="#F" transform="rotate(63.75) translate(0 -420) scale(0.86)"/>
+      <use href="#tri" transform="rotate(67.5) translate(0 -420) scale(0.86)"/>
+      <use href="#Fs" transform="rotate(71.25) translate(0 -420) scale(0.86)"/>
+      <use href="#thorn" transform="rotate(75) translate(0 -420) scale(0.86)"/>
+      <use href="#G" transform="rotate(78.75) translate(0 -420) scale(0.86)"/>
+      <use href="#dots" transform="rotate(82.5) translate(0 -420) scale(0.86)"/>
+      <use href="#Gs" transform="rotate(86.25) translate(0 -420) scale(0.86)"/>
+      <use href="#tri" transform="rotate(90) translate(0 -420) scale(0.86)"/>
+    </g>
+    <g id="row1-in">
+      <use href="#A" transform="rotate(-3.75) translate(0 -400) rotate(180) scale(0.86)"/>
+      <use href="#thorn" transform="rotate(-7.5) translate(0 -400) rotate(180) scale(0.86)"/>
+      <use href="#As" transform="rotate(-11.25) translate(0 -400) rotate(180) scale(0.86)"/>
+      <use href="#dots" transform="rotate(-15) translate(0 -400) rotate(180) scale(0.86)"/>
+      <use href="#B" transform="rotate(-18.75) translate(0 -400) rotate(180) scale(0.86)"/>
+      <use href="#tri" transform="rotate(-22.5) translate(0 -400) rotate(180) scale(0.86)"/>
+      <use href="#C" transform="rotate(-26.25) translate(0 -400) rotate(180) scale(0.86)"/>
+      <use href="#thorn" transform="rotate(-30) translate(0 -400) rotate(180) scale(0.86)"/>
+      <use href="#Cs" transform="rotate(-33.75) translate(0 -400) rotate(180) scale(0.86)"/>
+      <use href="#dots" transform="rotate(-37.5) translate(0 -400) rotate(180) scale(0.86)"/>
+      <use href="#D" transform="rotate(-41.25) translate(0 -400) rotate(180) scale(0.86)"/>
+      <use href="#tri" transform="rotate(-45) translate(0 -400) rotate(180) scale(0.86)"/>
+      <use href="#Ds" transform="rotate(-48.75) translate(0 -400) rotate(180) scale(0.86)"/>
+      <use href="#thorn" transform="rotate(-52.5) translate(0 -400) rotate(180) scale(0.86)"/>
+      <use href="#E" transform="rotate(-56.25) translate(0 -400) rotate(180) scale(0.86)"/>
+      <use href="#dots" transform="rotate(-60) translate(0 -400) rotate(180) scale(0.86)"/>
+      <use href="#F" transform="rotate(-63.75) translate(0 -400) rotate(180) scale(0.86)"/>
+      <use href="#tri" transform="rotate(-67.5) translate(0 -400) rotate(180) scale(0.86)"/>
+      <use href="#Fs" transform="rotate(-71.25) translate(0 -400) rotate(180) scale(0.86)"/>
+      <use href="#thorn" transform="rotate(-75) translate(0 -400) rotate(180) scale(0.86)"/>
+      <use href="#G" transform="rotate(-78.75) translate(0 -400) rotate(180) scale(0.86)"/>
+      <use href="#dots" transform="rotate(-82.5) translate(0 -400) rotate(180) scale(0.86)"/>
+      <use href="#Gs" transform="rotate(-86.25) translate(0 -400) rotate(180) scale(0.86)"/>
+      <use href="#tri" transform="rotate(-90) translate(0 -400) rotate(180) scale(0.86)"/>
+    </g>
+    <g id="row2-out">
+      <use href="#A" transform="rotate(2.5) translate(0 -638) scale(0.92)"/>
+      <use href="#thorn" transform="rotate(5) translate(0 -638) scale(0.92)"/>
+      <use href="#As" transform="rotate(7.5) translate(0 -638) scale(0.92)"/>
+      <use href="#dots" transform="rotate(10) translate(0 -638) scale(0.92)"/>
+      <use href="#B" transform="rotate(12.5) translate(0 -638) scale(0.92)"/>
+      <use href="#tri" transform="rotate(15) translate(0 -638) scale(0.92)"/>
+      <use href="#C" transform="rotate(17.5) translate(0 -638) scale(0.92)"/>
+      <use href="#thorn" transform="rotate(20) translate(0 -638) scale(0.92)"/>
+      <use href="#Cs" transform="rotate(22.5) translate(0 -638) scale(0.92)"/>
+      <use href="#dots" transform="rotate(25) translate(0 -638) scale(0.92)"/>
+      <use href="#D" transform="rotate(27.5) translate(0 -638) scale(0.92)"/>
+      <use href="#tri" transform="rotate(30) translate(0 -638) scale(0.92)"/>
+      <use href="#Ds" transform="rotate(32.5) translate(0 -638) scale(0.92)"/>
+      <use href="#thorn" transform="rotate(35) translate(0 -638) scale(0.92)"/>
+      <use href="#E" transform="rotate(37.5) translate(0 -638) scale(0.92)"/>
+      <use href="#dots" transform="rotate(40) translate(0 -638) scale(0.92)"/>
+      <use href="#F" transform="rotate(42.5) translate(0 -638) scale(0.92)"/>
+      <use href="#tri" transform="rotate(45) translate(0 -638) scale(0.92)"/>
+      <use href="#Fs" transform="rotate(47.5) translate(0 -638) scale(0.92)"/>
+      <use href="#thorn" transform="rotate(50) translate(0 -638) scale(0.92)"/>
+      <use href="#G" transform="rotate(52.5) translate(0 -638) scale(0.92)"/>
+      <use href="#dots" transform="rotate(55) translate(0 -638) scale(0.92)"/>
+      <use href="#Gs" transform="rotate(57.5) translate(0 -638) scale(0.92)"/>
+      <use href="#tri" transform="rotate(60) translate(0 -638) scale(0.92)"/>
+    </g>
+    <g id="row2-in">
+      <use href="#A" transform="rotate(-2.5) translate(0 -618) rotate(180) scale(0.92)"/>
+      <use href="#thorn" transform="rotate(-5) translate(0 -618) rotate(180) scale(0.92)"/>
+      <use href="#As" transform="rotate(-7.5) translate(0 -618) rotate(180) scale(0.92)"/>
+      <use href="#dots" transform="rotate(-10) translate(0 -618) rotate(180) scale(0.92)"/>
+      <use href="#B" transform="rotate(-12.5) translate(0 -618) rotate(180) scale(0.92)"/>
+      <use href="#tri" transform="rotate(-15) translate(0 -618) rotate(180) scale(0.92)"/>
+      <use href="#C" transform="rotate(-17.5) translate(0 -618) rotate(180) scale(0.92)"/>
+      <use href="#thorn" transform="rotate(-20) translate(0 -618) rotate(180) scale(0.92)"/>
+      <use href="#Cs" transform="rotate(-22.5) translate(0 -618) rotate(180) scale(0.92)"/>
+      <use href="#dots" transform="rotate(-25) translate(0 -618) rotate(180) scale(0.92)"/>
+      <use href="#D" transform="rotate(-27.5) translate(0 -618) rotate(180) scale(0.92)"/>
+      <use href="#tri" transform="rotate(-30) translate(0 -618) rotate(180) scale(0.92)"/>
+      <use href="#Ds" transform="rotate(-32.5) translate(0 -618) rotate(180) scale(0.92)"/>
+      <use href="#thorn" transform="rotate(-35) translate(0 -618) rotate(180) scale(0.92)"/>
+      <use href="#E" transform="rotate(-37.5) translate(0 -618) rotate(180) scale(0.92)"/>
+      <use href="#dots" transform="rotate(-40) translate(0 -618) rotate(180) scale(0.92)"/>
+      <use href="#F" transform="rotate(-42.5) translate(0 -618) rotate(180) scale(0.92)"/>
+      <use href="#tri" transform="rotate(-45) translate(0 -618) rotate(180) scale(0.92)"/>
+      <use href="#Fs" transform="rotate(-47.5) translate(0 -618) rotate(180) scale(0.92)"/>
+      <use href="#thorn" transform="rotate(-50) translate(0 -618) rotate(180) scale(0.92)"/>
+      <use href="#G" transform="rotate(-52.5) translate(0 -618) rotate(180) scale(0.92)"/>
+      <use href="#dots" transform="rotate(-55) translate(0 -618) rotate(180) scale(0.92)"/>
+      <use href="#Gs" transform="rotate(-57.5) translate(0 -618) rotate(180) scale(0.92)"/>
+      <use href="#tri" transform="rotate(-60) translate(0 -618) rotate(180) scale(0.92)"/>
+    </g>
+    <g id="row3-out">
+      <use href="#A" transform="rotate(1.88) translate(0 -878)"/>
+      <use href="#thorn" transform="rotate(3.75) translate(0 -878)"/>
+      <use href="#As" transform="rotate(5.62) translate(0 -878)"/>
+      <use href="#dots" transform="rotate(7.5) translate(0 -878)"/>
+      <use href="#B" transform="rotate(9.38) translate(0 -878)"/>
+      <use href="#tri" transform="rotate(11.25) translate(0 -878)"/>
+      <use href="#C" transform="rotate(13.12) translate(0 -878)"/>
+      <use href="#thorn" transform="rotate(15) translate(0 -878)"/>
+      <use href="#Cs" transform="rotate(16.88) translate(0 -878)"/>
+      <use href="#dots" transform="rotate(18.75) translate(0 -878)"/>
+      <use href="#D" transform="rotate(20.62) translate(0 -878)"/>
+      <use href="#tri" transform="rotate(22.5) translate(0 -878)"/>
+      <use href="#Ds" transform="rotate(24.38) translate(0 -878)"/>
+      <use href="#thorn" transform="rotate(26.25) translate(0 -878)"/>
+      <use href="#E" transform="rotate(28.12) translate(0 -878)"/>
+      <use href="#dots" transform="rotate(30) translate(0 -878)"/>
+      <use href="#F" transform="rotate(31.88) translate(0 -878)"/>
+      <use href="#tri" transform="rotate(33.75) translate(0 -878)"/>
+      <use href="#Fs" transform="rotate(35.62) translate(0 -878)"/>
+      <use href="#thorn" transform="rotate(37.5) translate(0 -878)"/>
+      <use href="#G" transform="rotate(39.38) translate(0 -878)"/>
+      <use href="#dots" transform="rotate(41.25) translate(0 -878)"/>
+      <use href="#Gs" transform="rotate(43.12) translate(0 -878)"/>
+      <use href="#tri" transform="rotate(45) translate(0 -878)"/>
+    </g>
+    <g id="row3-in">
+      <use href="#A" transform="rotate(-1.88) translate(0 -858) rotate(180)"/>
+      <use href="#thorn" transform="rotate(-3.75) translate(0 -858) rotate(180)"/>
+      <use href="#As" transform="rotate(-5.62) translate(0 -858) rotate(180)"/>
+      <use href="#dots" transform="rotate(-7.5) translate(0 -858) rotate(180)"/>
+      <use href="#B" transform="rotate(-9.38) translate(0 -858) rotate(180)"/>
+      <use href="#tri" transform="rotate(-11.25) translate(0 -858) rotate(180)"/>
+      <use href="#C" transform="rotate(-13.12) translate(0 -858) rotate(180)"/>
+      <use href="#thorn" transform="rotate(-15) translate(0 -858) rotate(180)"/>
+      <use href="#Cs" transform="rotate(-16.88) translate(0 -858) rotate(180)"/>
+      <use href="#dots" transform="rotate(-18.75) translate(0 -858) rotate(180)"/>
+      <use href="#D" transform="rotate(-20.62) translate(0 -858) rotate(180)"/>
+      <use href="#tri" transform="rotate(-22.5) translate(0 -858) rotate(180)"/>
+      <use href="#Ds" transform="rotate(-24.38) translate(0 -858) rotate(180)"/>
+      <use href="#thorn" transform="rotate(-26.25) translate(0 -858) rotate(180)"/>
+      <use href="#E" transform="rotate(-28.12) translate(0 -858) rotate(180)"/>
+      <use href="#dots" transform="rotate(-30) translate(0 -858) rotate(180)"/>
+      <use href="#F" transform="rotate(-31.88) translate(0 -858) rotate(180)"/>
+      <use href="#tri" transform="rotate(-33.75) translate(0 -858) rotate(180)"/>
+      <use href="#Fs" transform="rotate(-35.62) translate(0 -858) rotate(180)"/>
+      <use href="#thorn" transform="rotate(-37.5) translate(0 -858) rotate(180)"/>
+      <use href="#G" transform="rotate(-39.38) translate(0 -858) rotate(180)"/>
+      <use href="#dots" transform="rotate(-41.25) translate(0 -858) rotate(180)"/>
+      <use href="#Gs" transform="rotate(-43.12) translate(0 -858) rotate(180)"/>
+      <use href="#tri" transform="rotate(-45) translate(0 -858) rotate(180)"/>
+    </g>
+  </defs>
+
+  <!-- band 1: a mirrored pair of note rows around a dotted line -->
+  <use href="#row1-out" transform="rotate(0)"/>
+  <use href="#row1-out" transform="rotate(90)"/>
+  <use href="#row1-out" transform="rotate(180)"/>
+  <use href="#row1-out" transform="rotate(270)"/>
+  <use href="#row1-in" transform="rotate(0)"/>
+  <use href="#row1-in" transform="rotate(90)"/>
+  <use href="#row1-in" transform="rotate(180)"/>
+  <use href="#row1-in" transform="rotate(270)"/>
+  <circle r="410" fill="none" stroke="#ccc" stroke-width="1.6" pathLength="360" stroke-dasharray="5.25 2.25"/>
+  <circle r="462" fill="none" stroke="#ccc" stroke-width="2.4"/>
+  <circle r="358" fill="none" stroke="#ccc" stroke-width="2.4"/>
+
+  <!-- band 2: a mirrored pair of note rows around a dotted line -->
+  <use href="#row2-out" transform="rotate(0)"/>
+  <use href="#row2-out" transform="rotate(60)"/>
+  <use href="#row2-out" transform="rotate(120)"/>
+  <use href="#row2-out" transform="rotate(180)"/>
+  <use href="#row2-out" transform="rotate(240)"/>
+  <use href="#row2-out" transform="rotate(300)"/>
+  <use href="#row2-in" transform="rotate(0)"/>
+  <use href="#row2-in" transform="rotate(60)"/>
+  <use href="#row2-in" transform="rotate(120)"/>
+  <use href="#row2-in" transform="rotate(180)"/>
+  <use href="#row2-in" transform="rotate(240)"/>
+  <use href="#row2-in" transform="rotate(300)"/>
+  <circle r="628" fill="none" stroke="#ccc" stroke-width="1.6" pathLength="360" stroke-dasharray="3.5 1.5"/>
+  <circle r="683" fill="none" stroke="#ccc" stroke-width="2.4"/>
+  <circle r="573" fill="none" stroke="#ccc" stroke-width="2.4"/>
+
+  <!-- band 3: a mirrored pair of note rows around a dotted line -->
+  <use href="#row3-out" transform="rotate(0)"/>
+  <use href="#row3-out" transform="rotate(45)"/>
+  <use href="#row3-out" transform="rotate(90)"/>
+  <use href="#row3-out" transform="rotate(135)"/>
+  <use href="#row3-out" transform="rotate(180)"/>
+  <use href="#row3-out" transform="rotate(225)"/>
+  <use href="#row3-out" transform="rotate(270)"/>
+  <use href="#row3-out" transform="rotate(315)"/>
+  <use href="#row3-in" transform="rotate(0)"/>
+  <use href="#row3-in" transform="rotate(45)"/>
+  <use href="#row3-in" transform="rotate(90)"/>
+  <use href="#row3-in" transform="rotate(135)"/>
+  <use href="#row3-in" transform="rotate(180)"/>
+  <use href="#row3-in" transform="rotate(225)"/>
+  <use href="#row3-in" transform="rotate(270)"/>
+  <use href="#row3-in" transform="rotate(315)"/>
+  <circle r="868" fill="none" stroke="#ccc" stroke-width="1.6" pathLength="360" stroke-dasharray="2.62 1.12"/>
+  <circle r="926" fill="none" stroke="#ccc" stroke-width="2.4"/>
+  <circle r="810" fill="none" stroke="#ccc" stroke-width="2.4"/>
+
+  <!-- borders between the bands: fangs, spears and chevrons -->
+  <g id="fang-340">
+    <use href="#fang" transform="rotate(3.75) translate(0 -340) rotate(180)"/>
+    <use href="#fang" transform="rotate(11.25) translate(0 -340) rotate(180)"/>
+    <use href="#fang" transform="rotate(18.75) translate(0 -340) rotate(180)"/>
+    <use href="#fang" transform="rotate(26.25) translate(0 -340) rotate(180)"/>
+  </g>
+  <use href="#fang-340" transform="rotate(30)"/>
+  <use href="#fang-340" transform="rotate(60)"/>
+  <use href="#fang-340" transform="rotate(90)"/>
+  <use href="#fang-340" transform="rotate(120)"/>
+  <use href="#fang-340" transform="rotate(150)"/>
+  <use href="#fang-340" transform="rotate(180)"/>
+  <use href="#fang-340" transform="rotate(210)"/>
+  <use href="#fang-340" transform="rotate(240)"/>
+  <use href="#fang-340" transform="rotate(270)"/>
+  <use href="#fang-340" transform="rotate(300)"/>
+  <use href="#fang-340" transform="rotate(330)"/>
+  <g id="chev-318">
+    <use href="#chev" transform="rotate(0) translate(0 -318) rotate(180)"/>
+    <use href="#chev" transform="rotate(7.5) translate(0 -318) rotate(180)"/>
+    <use href="#chev" transform="rotate(15) translate(0 -318) rotate(180)"/>
+    <use href="#chev" transform="rotate(22.5) translate(0 -318) rotate(180)"/>
+  </g>
+  <use href="#chev-318" transform="rotate(30)"/>
+  <use href="#chev-318" transform="rotate(60)"/>
+  <use href="#chev-318" transform="rotate(90)"/>
+  <use href="#chev-318" transform="rotate(120)"/>
+  <use href="#chev-318" transform="rotate(150)"/>
+  <use href="#chev-318" transform="rotate(180)"/>
+  <use href="#chev-318" transform="rotate(210)"/>
+  <use href="#chev-318" transform="rotate(240)"/>
+  <use href="#chev-318" transform="rotate(270)"/>
+  <use href="#chev-318" transform="rotate(300)"/>
+  <use href="#chev-318" transform="rotate(330)"/>
+  <g id="fang-470">
+    <use href="#fang" transform="rotate(3.75) translate(0 -470)"/>
+    <use href="#fang" transform="rotate(11.25) translate(0 -470)"/>
+    <use href="#fang" transform="rotate(18.75) translate(0 -470)"/>
+    <use href="#fang" transform="rotate(26.25) translate(0 -470)"/>
+  </g>
+  <use href="#fang-470" transform="rotate(30)"/>
+  <use href="#fang-470" transform="rotate(60)"/>
+  <use href="#fang-470" transform="rotate(90)"/>
+  <use href="#fang-470" transform="rotate(120)"/>
+  <use href="#fang-470" transform="rotate(150)"/>
+  <use href="#fang-470" transform="rotate(180)"/>
+  <use href="#fang-470" transform="rotate(210)"/>
+  <use href="#fang-470" transform="rotate(240)"/>
+  <use href="#fang-470" transform="rotate(270)"/>
+  <use href="#fang-470" transform="rotate(300)"/>
+  <use href="#fang-470" transform="rotate(330)"/>
+  <g id="spear-480">
+    <use href="#spear" transform="rotate(0) translate(0 -480)"/>
+    <use href="#spear" transform="rotate(7.5) translate(0 -480)"/>
+    <use href="#spear" transform="rotate(15) translate(0 -480)"/>
+    <use href="#spear" transform="rotate(22.5) translate(0 -480)"/>
+  </g>
+  <use href="#spear-480" transform="rotate(30)"/>
+  <use href="#spear-480" transform="rotate(60)"/>
+  <use href="#spear-480" transform="rotate(90)"/>
+  <use href="#spear-480" transform="rotate(120)"/>
+  <use href="#spear-480" transform="rotate(150)"/>
+  <use href="#spear-480" transform="rotate(180)"/>
+  <use href="#spear-480" transform="rotate(210)"/>
+  <use href="#spear-480" transform="rotate(240)"/>
+  <use href="#spear-480" transform="rotate(270)"/>
+  <use href="#spear-480" transform="rotate(300)"/>
+  <use href="#spear-480" transform="rotate(330)"/>
+  <g id="fang-568">
+    <use href="#fang" transform="rotate(2.5) translate(0 -568) rotate(180)"/>
+    <use href="#fang" transform="rotate(7.5) translate(0 -568) rotate(180)"/>
+    <use href="#fang" transform="rotate(12.5) translate(0 -568) rotate(180)"/>
+    <use href="#fang" transform="rotate(17.5) translate(0 -568) rotate(180)"/>
+    <use href="#fang" transform="rotate(22.5) translate(0 -568) rotate(180)"/>
+    <use href="#fang" transform="rotate(27.5) translate(0 -568) rotate(180)"/>
+  </g>
+  <use href="#fang-568" transform="rotate(30)"/>
+  <use href="#fang-568" transform="rotate(60)"/>
+  <use href="#fang-568" transform="rotate(90)"/>
+  <use href="#fang-568" transform="rotate(120)"/>
+  <use href="#fang-568" transform="rotate(150)"/>
+  <use href="#fang-568" transform="rotate(180)"/>
+  <use href="#fang-568" transform="rotate(210)"/>
+  <use href="#fang-568" transform="rotate(240)"/>
+  <use href="#fang-568" transform="rotate(270)"/>
+  <use href="#fang-568" transform="rotate(300)"/>
+  <use href="#fang-568" transform="rotate(330)"/>
+  <g id="fang-686">
+    <use href="#fang" transform="rotate(2.5) translate(0 -686)"/>
+    <use href="#fang" transform="rotate(7.5) translate(0 -686)"/>
+    <use href="#fang" transform="rotate(12.5) translate(0 -686)"/>
+    <use href="#fang" transform="rotate(17.5) translate(0 -686)"/>
+    <use href="#fang" transform="rotate(22.5) translate(0 -686)"/>
+    <use href="#fang" transform="rotate(27.5) translate(0 -686)"/>
+  </g>
+  <use href="#fang-686" transform="rotate(30)"/>
+  <use href="#fang-686" transform="rotate(60)"/>
+  <use href="#fang-686" transform="rotate(90)"/>
+  <use href="#fang-686" transform="rotate(120)"/>
+  <use href="#fang-686" transform="rotate(150)"/>
+  <use href="#fang-686" transform="rotate(180)"/>
+  <use href="#fang-686" transform="rotate(210)"/>
+  <use href="#fang-686" transform="rotate(240)"/>
+  <use href="#fang-686" transform="rotate(270)"/>
+  <use href="#fang-686" transform="rotate(300)"/>
+  <use href="#fang-686" transform="rotate(330)"/>
+  <g id="spear-700">
+    <use href="#spear" transform="rotate(0) translate(0 -700) scale(1.1)"/>
+    <use href="#spear" transform="rotate(5) translate(0 -700) scale(1.1)"/>
+    <use href="#spear" transform="rotate(10) translate(0 -700) scale(1.1)"/>
+    <use href="#spear" transform="rotate(15) translate(0 -700) scale(1.1)"/>
+    <use href="#spear" transform="rotate(20) translate(0 -700) scale(1.1)"/>
+    <use href="#spear" transform="rotate(25) translate(0 -700) scale(1.1)"/>
+  </g>
+  <use href="#spear-700" transform="rotate(30)"/>
+  <use href="#spear-700" transform="rotate(60)"/>
+  <use href="#spear-700" transform="rotate(90)"/>
+  <use href="#spear-700" transform="rotate(120)"/>
+  <use href="#spear-700" transform="rotate(150)"/>
+  <use href="#spear-700" transform="rotate(180)"/>
+  <use href="#spear-700" transform="rotate(210)"/>
+  <use href="#spear-700" transform="rotate(240)"/>
+  <use href="#spear-700" transform="rotate(270)"/>
+  <use href="#spear-700" transform="rotate(300)"/>
+  <use href="#spear-700" transform="rotate(330)"/>
+  <g id="fang-808">
+    <use href="#fang" transform="rotate(1.88) translate(0 -808) rotate(180)"/>
+    <use href="#fang" transform="rotate(5.62) translate(0 -808) rotate(180)"/>
+    <use href="#fang" transform="rotate(9.38) translate(0 -808) rotate(180)"/>
+    <use href="#fang" transform="rotate(13.12) translate(0 -808) rotate(180)"/>
+    <use href="#fang" transform="rotate(16.88) translate(0 -808) rotate(180)"/>
+    <use href="#fang" transform="rotate(20.62) translate(0 -808) rotate(180)"/>
+    <use href="#fang" transform="rotate(24.38) translate(0 -808) rotate(180)"/>
+    <use href="#fang" transform="rotate(28.12) translate(0 -808) rotate(180)"/>
+  </g>
+  <use href="#fang-808" transform="rotate(30)"/>
+  <use href="#fang-808" transform="rotate(60)"/>
+  <use href="#fang-808" transform="rotate(90)"/>
+  <use href="#fang-808" transform="rotate(120)"/>
+  <use href="#fang-808" transform="rotate(150)"/>
+  <use href="#fang-808" transform="rotate(180)"/>
+  <use href="#fang-808" transform="rotate(210)"/>
+  <use href="#fang-808" transform="rotate(240)"/>
+  <use href="#fang-808" transform="rotate(270)"/>
+  <use href="#fang-808" transform="rotate(300)"/>
+  <use href="#fang-808" transform="rotate(330)"/>
+  <g id="fang-928">
+    <use href="#fang" transform="rotate(1.88) translate(0 -928)"/>
+    <use href="#fang" transform="rotate(5.62) translate(0 -928)"/>
+    <use href="#fang" transform="rotate(9.38) translate(0 -928)"/>
+    <use href="#fang" transform="rotate(13.12) translate(0 -928)"/>
+    <use href="#fang" transform="rotate(16.88) translate(0 -928)"/>
+    <use href="#fang" transform="rotate(20.62) translate(0 -928)"/>
+    <use href="#fang" transform="rotate(24.38) translate(0 -928)"/>
+    <use href="#fang" transform="rotate(28.12) translate(0 -928)"/>
+  </g>
+  <use href="#fang-928" transform="rotate(30)"/>
+  <use href="#fang-928" transform="rotate(60)"/>
+  <use href="#fang-928" transform="rotate(90)"/>
+  <use href="#fang-928" transform="rotate(120)"/>
+  <use href="#fang-928" transform="rotate(150)"/>
+  <use href="#fang-928" transform="rotate(180)"/>
+  <use href="#fang-928" transform="rotate(210)"/>
+  <use href="#fang-928" transform="rotate(240)"/>
+  <use href="#fang-928" transform="rotate(270)"/>
+  <use href="#fang-928" transform="rotate(300)"/>
+  <use href="#fang-928" transform="rotate(330)"/>
+  <g id="spear-940">
+    <use href="#spear" transform="rotate(0) translate(0 -940) scale(1.2)"/>
+    <use href="#spear" transform="rotate(7.5) translate(0 -940) scale(1.2)"/>
+    <use href="#spear" transform="rotate(15) translate(0 -940) scale(1.2)"/>
+    <use href="#spear" transform="rotate(22.5) translate(0 -940) scale(1.2)"/>
+  </g>
+  <use href="#spear-940" transform="rotate(30)"/>
+  <use href="#spear-940" transform="rotate(60)"/>
+  <use href="#spear-940" transform="rotate(90)"/>
+  <use href="#spear-940" transform="rotate(120)"/>
+  <use href="#spear-940" transform="rotate(150)"/>
+  <use href="#spear-940" transform="rotate(180)"/>
+  <use href="#spear-940" transform="rotate(210)"/>
+  <use href="#spear-940" transform="rotate(240)"/>
+  <use href="#spear-940" transform="rotate(270)"/>
+  <use href="#spear-940" transform="rotate(300)"/>
+  <use href="#spear-940" transform="rotate(330)"/>
+</svg>
