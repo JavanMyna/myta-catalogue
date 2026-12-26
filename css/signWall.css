@@ -64,9 +64,9 @@
 }
 
 /* ---- Signs overlay -----------------------------------------------------
-   Absolutely-positioned sign sprites at % coords. pointer-events:none so
-   clicks pass through to the wall surface (the click handler computes the
-   cell and refuses occupied ones). */
+   Absolutely-positioned sign sprites at % coords. The layer itself is
+   pointer-events:none so empty squares stay clickable; each .sign turns
+   them back on for its own square (see below). */
 .wall-overlay {
   position: absolute;
   inset: 0;
@@ -75,15 +75,25 @@
 }
 
 /* A sign sprite — centered on its cell via translate(-50%,-50%), matching
-   the hotspot positioning convention in style.css. */
+   the hotspot positioning convention in style.css.
+   The .sign box is exactly one grid square (GRID_COLS x GRID_ROWS in
+   signWall.js), so neighbours can't overlap, the wall's edge can't clip it,
+   and the area that reacts to hover is the same area that opens the sign.
+   Clicks still bubble up to the one listener on .wall. */
 .sign {
   position: absolute;
   transform: translate(-50%, -50%);
-  width: 10%;                 /* slightly wider than 1 cell so text is legible */
-  max-width: 64px;
+  width: calc(100% / 12);
+  height: calc(100% / 8);
+  padding: 1px 1px 4px;       /* the 4px leaves room for the post */
+  display: flex;
+  align-items: center;
+  pointer-events: auto;
+  cursor: pointer;
 }
 .sign-board {
   position: relative;
+  width: 100%;
   background: #c9a063;
   border: 2px solid #4a3320;
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25),
@@ -93,24 +103,31 @@
     180deg, rgba(0, 0, 0, 0.08) 0 1px, transparent 1px 50%
   );
   background-size: 100% 50%;
-  padding: 8% 10% 10%;
+  padding: 2px 1px;
   /* a stub at the bottom where the (wall) post would be */
+}
+/* Hover highlight. Only for devices with a real pointer: on touch screens
+   :hover sticks after a tap, which would leave a sign lit up. */
+@media (hover: hover) {
+  .sign:hover .sign-board {
+    background-color: #e6c186;
+    border-color: #fff7d6;
+  }
 }
 .sign-board::after {
   content: "";
   position: absolute;
   left: 50%;
   top: 100%;
-  transform: translate(-50%, -2px);
+  transform: translateX(-50%);
   width: 24%;
-  height: 18%;
+  height: 4px;
   background: #6b4a2a;
   border: 1px solid #3a2716;
   border-top: none;
 }
 
 .sign-text {
-  display: block;
   width: 100%;
   font-family: var(--font-body);
   font-size: 10px;
@@ -120,13 +137,14 @@
   white-space: pre-wrap;
   word-break: break-word;
   overflow-wrap: anywhere;
+  /* Show at most 2 whole lines and end with "…" if there is more. Counting
+     lines (not characters) means the cut always matches what really fits.
+     All four properties are needed together for line-clamp to work.
+     fitPreview() in signWall.js then tidies where the "…" lands. */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   overflow: hidden;
-  /* Cap at ~2 lines (10px × 1.15 × 2 ≈ 23px). JS truncation to
-     24 chars is the first line of defense; this is the hard backstop
-     for edge cases like a 24-char string of no-spaces that still
-     wraps past 2 lines. The view modal reads from data-full-text,
-     so the full message is never lost. */
-  max-height: 2.6em;
 }
 
 /* Optimistic sign: dimmed, dashed border until the DB confirms the insert.
@@ -136,7 +154,7 @@
 }
 .sign.is-optimistic .sign-board {
   outline: 1px dashed #fff7d6;
-  outline-offset: 1px;
+  outline-offset: 0;          /* stay inside the sign's own square */
 }
 
 /* ---- State hints (loading / empty / error / disabled) ----------------- */
@@ -431,18 +449,31 @@
 .sign-note {
   font-family: var(--font-body);
   font-size: 13px;
-  color: var(--red-dim);
+  color: var(--text);
+  opacity: 0.8;
   text-align: center;
   margin-top: 14px;
 }
 
 /* ---- Mobile / small-screen tweaks ------------------------------------- */
 /* On narrow screens the modal textarea stays usable; the sign sprites shrink
-   via their %-based width already, so no override needed there. */
+   with their square, so they get smaller text and thinner borders to fit. */
 @media (max-width: 480px) {
   .signmodal-frame { width: 94vw; }
   .signview-frame { width: 94vw; }
+  .sign { padding-bottom: 3px; }
+  .sign-board { border-width: 1px; padding: 1px 0; }
+  .sign-board::after { height: 3px; }
   .sign-text { font-size: 8px; }
   .signview-text { font-size: 14px; }
   .wall-loading, .wall-empty, .wall-error, .wall-disabled { font-size: 9px; }
+}
+
+/* Very small phones: squares are under 24px, so tighten the two lines of
+   text to keep the sign (and its post) inside its square. */
+@media (max-width: 374px) {
+  .sign-text { line-height: 1; }
+}
+@media (max-width: 340px) {
+  .sign-text { font-size: 7px; }
 }
