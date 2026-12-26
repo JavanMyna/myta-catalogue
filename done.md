@@ -18,3 +18,10 @@
 - Prev stays inert during Dazed; `introPending` still ignores skips during the VCR insert.
 - Existing tracker cuts the room tone (`stopRoomTone`, 180 ms fade) when the shuffle starts; no new audio code.
 - Verified: skip while playing/paused, VCR inert, Prev/Next after skip, natural end unchanged, never `#ost` + `#shuffle-audio` at once.
+
+## 2026-12-26 — Lighter images, player sync, 404 page
+
+- Issue 10: galleries load 480px WebP thumbnails from `thumbs/`; the 1200px WebP (`data-full`) downloads only on click. Corkboard, Shattered Glass and the About photo also use WebP. Original JPGs are untouched.
+- Issue 11: the shuffle button now follows the audio element's own `play`/`pause` events, so pausing outside the page (phone notification, headset) updates it.
+- Issue 16: added a self-contained `404.html`.
+- Verified in headless Chromium: all 103 gallery images load with unchanged captions and proportions. The notification itself still needs a check on a real phone.

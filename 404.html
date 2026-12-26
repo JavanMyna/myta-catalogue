@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>404 - MitaCatalogue</title>
+
+  <!-- GitHub Pages serves this file for ANY missing URL, including nested ones
+       like /a/b/c. So paths here start with "/" and the CSS is inline:
+       relative paths would break on nested URLs. -->
+  <link rel="icon" href="/favicon/favicon.ico" sizes="any" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Same colors and fonts as style.css */
+    :root {
+      --red: #d11a1a;
+      --red-bright: #ff3b3b;
+      --red-dim: #7a1010;
+      --text: #f3e6e6;
+      --font-head: "Press Start 2P", monospace;
+      --font-body: "Pixelify Sans", monospace;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      background: #000 radial-gradient(circle at 50% 40%, #1a0606 0%, #000 70%);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 18px;
+      line-height: 1.5;
+    }
+    h1 {
+      font-family: var(--font-head);
+      font-size: clamp(36px, 12vw, 72px);
+      line-height: 1.2;
+      color: var(--red-bright);
+      text-shadow: 0 0 12px rgba(209, 26, 26, 0.5);
+      margin-bottom: 32px;
+    }
+
+    /* A shelf with one book missing */
+    .shelf {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 4px;
+      width: min(260px, 80vw);
+      border-bottom: 8px solid var(--red-dim);
+      margin-bottom: 32px;
+    }
+    .shelf span { width: 22px; height: 72px; background: var(--red-dim); }
+    .shelf .tall { height: 88px; background: var(--red); }
+    .shelf .short { height: 60px; background: #4a0d0d; }
+    .shelf .gap {
+      height: 80px;
+      background: none;
+      border: 2px dashed var(--red-dim);
+      border-bottom: none;
+    }
+
+    p { margin-bottom: 28px; }
+    a {
+      font-family: var(--font-head);
+      font-size: 12px;
+      color: var(--text);
+      text-decoration: none;
+      padding: 14px 16px;
+      border: 1px solid var(--red);
+    }
+    a:hover, a:focus-visible { background: var(--red-dim); outline: none; border-color: var(--red-bright); }
+  </style>
+</head>
+<body>
+  <h1>404</h1>
+  <div class="shelf" aria-hidden="true">
+    <span></span><span class="tall"></span><span class="short"></span><span class="gap"></span><span class="tall"></span><span></span><span class="short"></span>
+  </div>
+  <p>There's nothing on this part of the shelf.</p>
+  <a href="/">back to the room</a>
+</body>
+</html>
