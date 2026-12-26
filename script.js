@@ -28,7 +28,7 @@
   // enterSite). Curated, not exhaustive — kept tight on purpose.
   //
   // What's warmed here vs. left to lazy-load:
-  //   - corkBoard.jpg / shatteredGlass.jpg: <img class="full-img"> panels
+  //   - corkBoard.webp / shatteredGlass.webp: <img class="full-img"> panels
   //     whose entire content is one big image shown the moment the panel
   //     opens. Warming here makes those panels instant.
   //   - All other panel thumbnails already have loading="lazy" + a fixed
@@ -39,8 +39,8 @@
   //   - The About portrait (fred01.jpg) is also a small 220px box fetched
   //     on first visit to the About panel; not worth warming either.
   var PRELOAD_IMAGES = [
-    "assets/misc/corkBoard.jpg",
-    "assets/art/shatteredGlass.jpg"
+    "assets/misc/corkBoard.webp",
+    "assets/art/shatteredGlass.webp"
   ];
 
   // ---- SFX system (Feature 3) ----------------------------------------
@@ -270,9 +270,10 @@ var sfxZoomOut = new Audio("assets/sfx/clickCamera.wav");
   function getThumbMeta(src) {
     var file = basename(src);
 
-    // Art: direct lookup in artData
+    // Art: artData is keyed by the original .jpg name, but the page serves
+    // .webp copies — so fall back to the same name with .jpg.
     if (src.indexOf("/art/") !== -1) {
-      return artData[file] || null;
+      return artData[file] || artData[stemname(src) + ".jpg"] || null;
     }
 
     // Photography: build from stem
@@ -518,7 +519,9 @@ var sfxZoomOut = new Audio("assets/sfx/clickCamera.wav");
   panelsWrap.addEventListener("click", function (e) {
     var thumb = e.target.closest("img.panel-thumb");
     if (!thumb) return;
-    lightboxImg.src = thumb.src;
+    // Gallery thumbs are small; data-full points at the larger version, so it
+    // is only downloaded on click. Images without data-full open as they are.
+    lightboxImg.src = thumb.getAttribute("data-full") || thumb.src;
     lightboxImg.alt = thumb.alt;
 
     // Look up the gallery metadata and show a caption if we have one.
@@ -964,6 +967,21 @@ var sfxZoomOut = new Audio("assets/sfx/clickCamera.wav");
     if (shuffleLabel) shuffleLabel.textContent = "shuffle: " + s.title;
   }
 
+  // Keep the bar honest when playback changes from OUTSIDE it: the phone's
+  // media notification, headset buttons, or the browser pausing audio. Reads
+  // the element's real state instead of assuming what the last click did.
+  function syncShuffleButton() {
+    if (ostInControl || !shufflePlayBtn) return;   // Dazed mirrors its own state
+    shufflePlayBtn.textContent = shuffleAudio.paused ? "play" : "pause";
+  }
+  if (shuffleAudio) {
+    shuffleAudio.addEventListener("play", function () {
+      clearPlayerStoppedUI();
+      syncShuffleButton();
+    });
+    shuffleAudio.addEventListener("pause", syncShuffleButton);
+  }
+
   function shufflePlay() {
     if (!shuffleAudio.src) shuffleLoad();
     // Pressing play on the bar is a manual (re)start: clear any
@@ -983,7 +1001,10 @@ var sfxZoomOut = new Audio("assets/sfx/clickCamera.wav");
     }
     var p = shuffleAudio.play();
     if (p && typeof p.then === "function") {
-      p.catch(function (err) { console.log("Shuffle play failed:", err); });
+      p.catch(function (err) {
+        console.log("Shuffle play failed:", err);
+        syncShuffleButton();
+      });
     }
     if (shufflePlayBtn) shufflePlayBtn.textContent = "pause";
   }

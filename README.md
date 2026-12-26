@@ -48,6 +48,7 @@ Vanilla HTML, CSS, and JavaScript — no frameworks, no build step.
 ```
 myta-catalogue/
 ├── index.html          # markup, hotspots, and panel content
+├── 404.html            # shown by GitHub Pages for any missing URL (self-contained)
 ├── style.css            # theme, layout, room/panel styling
 ├── script.js            # hotspot wiring, panels, clock, timeline, lightbox, shuffle player
 ├── songs.js              # music track data (single source of truth for the Music panel)
@@ -61,6 +62,7 @@ myta-catalogue/
 ├── tools/
 │   ├── audit_exif.py           # read-only EXIF/GPS scan for committed images
 │   └── optimize_images.py       # strips metadata, resizes, converts new photos to WebP before they're committed
+├── thumbs/                # small gallery thumbnails (480px WebP), mirrors assets/
 ├── favicon/               # favicon set
 └── assets/
     ├── misc/               # room photo, corkboard, devlog + project images
@@ -73,6 +75,17 @@ myta-catalogue/
         ├── people/
         └── environment/
 ```
+
+## Adding gallery images
+
+Galleries show a small thumbnail (`src`) and only download the larger version (`data-full`) when it's clicked. After dropping an original into e.g. `assets/art/`, generate both from the repo root:
+
+```bash
+python tools/optimize_images.py --input assets/art --output .
+python tools/optimize_images.py --input assets/art --output thumbs --max-size 480
+```
+
+Then copy an existing `<img class="panel-thumb">` line in `index.html` and change the filename in both attributes. Captions in `script.js` stay keyed by the `.jpg` name.
 
 ## Running locally
 
