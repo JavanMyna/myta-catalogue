@@ -82,7 +82,7 @@ body::before {
 /* Rows of pixel-font musical notes behind the room, like a faint old TV.
    Two see-through layers on the same grid:
      body::after = the clean notes, never move
-     html::after = the distorted notes, which twitch now and then
+     html::after = the distorted notes, which twitch once on entering
    They are separate from the glow (body::before) so they can fade on their
    own. Same z-index as the glow but later in the page, so they land above the
    glow and below #stage. 378 = the tile's width in font pixels. */
@@ -99,21 +99,22 @@ html::after {
 html::after {
   background-image: url("assets/misc/notes-glitch.svg");
   opacity: calc(var(--notes-opacity) * 1.4);   /* a bit brighter, or it gets lost */
-  animation: tv-twitch 6s steps(1) infinite;
 }
-/* Two short jerks per loop, still the rest of the time. steps(1) makes it jump
-   instead of glide. Only transform changes, which browsers move cheaply. */
+/* One short twitch after the visitor clicks to enter, then still for good (a
+   repeating one got disorienting). script.js adds .is-hidden to the splash on
+   that click; the 0.8s delay lets the splash finish fading so the twitch can be
+   seen. steps(1) makes it jump instead of glide. Skipped for visitors who ask
+   their device for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html:has(#splash.is-hidden)::after {
+    animation: tv-twitch 0.4s steps(1) 0.8s 1;   /* the last 1 = play once */
+  }
+}
 @keyframes tv-twitch {
-  0%, 42%, 87%, 100% { transform: none; }
-  38% { transform: translateX(calc(2 * var(--notes-pixel))); }
-  40% { transform: translateX(calc(-1 * var(--notes-pixel))); }
-  81% { transform: translate(calc(-2 * var(--notes-pixel)), var(--notes-pixel)); }
-  83% { transform: translateX(calc(4 * var(--notes-pixel))); }
-  85% { transform: translateX(calc(-1 * var(--notes-pixel))); }
-}
-/* Visitors who ask their device for less motion get the look without the twitch. */
-@media (prefers-reduced-motion: reduce) {
-  html::after { animation: none; }
+  0% { transform: translate(calc(-2 * var(--notes-pixel)), var(--notes-pixel)); }
+  33% { transform: translateX(calc(4 * var(--notes-pixel))); }
+  66% { transform: translateX(calc(-1 * var(--notes-pixel))); }
+  100% { transform: none; }
 }
 
 /* ============================================================
