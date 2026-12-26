@@ -17,6 +17,11 @@
   --font-body: "Pixelify Sans", monospace;    /* readable pixel font: body text */
   --room-max: 620px;                          /* how wide the room image is allowed to get */
 
+  /* Hidden details: 0 = invisible, 1 = solid. Keep the mark clearer than the notes. */
+  --notes-opacity: 0.06;   /* notes behind the room */
+  --notes-pixel: 2px;      /* size of one font pixel in the notes (3px on desktop, below) */
+  --mark-opacity: 0.25;    /* the "<." at the end of the player bar */
+
   /* Passion Timeline tokens: the rail's center x, the vertical gap between
      entries, and the three-tier type scale (section header / story entry /
      date). Prefixed + timeline-only selectors, so other panels that reuse
@@ -72,6 +77,43 @@ body::before {
   background: radial-gradient(circle at 50% 40%, #1a0606 0%, #000 70%);
   pointer-events: none;
   z-index: 0;
+}
+
+/* Rows of pixel-font musical notes behind the room, like a faint old TV.
+   Two see-through layers on the same grid:
+     body::after = the clean notes, never move
+     html::after = the distorted notes, which twitch now and then
+   They are separate from the glow (body::before) so they can fade on their
+   own. Same z-index as the glow but later in the page, so they land above the
+   glow and below #stage. 378 = the tile's width in font pixels. */
+body::after,
+html::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url("assets/misc/notes-pattern.svg") 0 0 / calc(378 * var(--notes-pixel)) auto;
+  opacity: var(--notes-opacity);
+  pointer-events: none;
+  z-index: 0;
+}
+html::after {
+  background-image: url("assets/misc/notes-glitch.svg");
+  opacity: calc(var(--notes-opacity) * 1.4);   /* a bit brighter, or it gets lost */
+  animation: tv-twitch 6s steps(1) infinite;
+}
+/* Two short jerks per loop, still the rest of the time. steps(1) makes it jump
+   instead of glide. Only transform changes, which browsers move cheaply. */
+@keyframes tv-twitch {
+  0%, 42%, 87%, 100% { transform: none; }
+  38% { transform: translateX(calc(2 * var(--notes-pixel))); }
+  40% { transform: translateX(calc(-1 * var(--notes-pixel))); }
+  81% { transform: translate(calc(-2 * var(--notes-pixel)), var(--notes-pixel)); }
+  83% { transform: translateX(calc(4 * var(--notes-pixel))); }
+  85% { transform: translateX(calc(-1 * var(--notes-pixel))); }
+}
+/* Visitors who ask their device for less motion get the look without the twitch. */
+@media (prefers-reduced-motion: reduce) {
+  html::after { animation: none; }
 }
 
 /* ============================================================
@@ -961,6 +1003,13 @@ audio {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+/* Hidden "<." at the right edge. Decoration only: no clicks, no selecting. */
+.shuffle-mark {
+  flex-shrink: 0;                /* long song titles get cut, never this */
+  opacity: var(--mark-opacity);
+  pointer-events: none;
+  user-select: none;
+}
 
 /* "Stopped" state (JS toggles .is-stopped): a YouTube embed killed the
    site music. The bar stays visible — it is the manual restart point —
@@ -1225,6 +1274,8 @@ audio {
 @media (min-width: 768px) {
   /* Stage already centers from the base styles; desktop just adds
      the height-based room sizing and stronger glow. */
+
+  :root { --notes-pixel: 3px; }
 
   /* Room: size to viewport HEIGHT (not width) since the image is portrait 3:4.
      calc(82vh * 0.75) = "82% of screen height, times the 3/4 aspect ratio"
