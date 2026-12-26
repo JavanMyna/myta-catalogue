@@ -41,7 +41,6 @@
   var GRID_COLS = 12;
   var GRID_ROWS = 8;
   var MAX_CHARS = 60; // matches the DB CHECK constraint in signs_schema.sql
-  var PREVIEW_CHARS = 24; // char cap for grid-cell preview before "…"
 
   // localStorage flag for the 24h, one-sign-per-browser rate limit.
   var RATE_KEY = "signWall_lastSubmit";
@@ -77,8 +76,10 @@
   function cellKey(gx, gy) { return gx + "," + gy; }
 
   // Convert a click event into grid coordinates, or null if outside the grid.
+  // Measured on the overlay (inside the wall's 2px border) because that is the
+  // box the signs are positioned in, so a click always matches the sign it hit.
   function eventCell(e) {
-    var rect = wallEl.getBoundingClientRect();
+    var rect = overlayEl.getBoundingClientRect();
     if (rect.width === 0 || rect.height === 0) return null;
     var fx = (e.clientX - rect.left) / rect.width;
     var fy = (e.clientY - rect.top) / rect.height;
@@ -119,18 +120,33 @@
     return Math.max(0, RATE_MS - (Date.now() - t));
   }
 
-  // Truncate text for grid-cell preview, breaking on a word boundary
-  // and appending "…" so it's clear there's more to read.
-  function truncatePreview(text, maxLen) {
-    if (text.length <= maxLen) return text;
-    var preview = text.substring(0, maxLen);
-    var lastSpace = preview.lastIndexOf(" ");
-    // Only back up if the space is somewhere in the last ~40% of the string;
-    // if the whole string is one word, just hard-chop and add "…".
-    if (lastSpace > maxLen * 0.5) {
-      preview = preview.substring(0, lastSpace);
+  // Show as much of the message as fits on the sign, ending in "…" if cut.
+  // CSS line-clamp (.sign-text) already limits the preview to 2 lines, but on
+  // centered text browsers can push its "…" past the sign's edge. So we look
+  // for the longest cut that fits with our own "…" included. Halving the range
+  // each time (binary search) takes ~6 tries instead of up to 60.
+  function fitPreview(el, fullText) {
+    function tooTall() { return el.scrollHeight > el.clientHeight; }
+    el.textContent = fullText;
+    if (!tooTall()) return;
+    var chars = Array.from(fullText); // whole characters, so emoji don't split
+    var fits = 0;
+    var tooLong = chars.length;
+    while (tooLong - fits > 1) {
+      var mid = Math.floor((fits + tooLong) / 2);
+      el.textContent = chars.slice(0, mid).join("").trimEnd() + "\u2026";
+      if (tooTall()) tooLong = mid;
+      else fits = mid;
     }
-    return preview + "\u2026"; // ellipsis character
+    el.textContent = chars.slice(0, fits).join("").trimEnd() + "\u2026";
+  }
+
+  // Re-cut every preview, for when the available space or the font changes.
+  function fitAllPreviews() {
+    if (panel.hidden) return; // hidden elements measure as 0
+    placed.forEach(function (s) {
+      fitPreview(s.el.querySelector(".sign-text"), s.text);
+    });
   }
 
   // fmt a remaining duration as "Xh Ym" for the rate-limit notice.
@@ -175,8 +191,8 @@
   // ---- rendering signs --------------------------------------------------
   // Render one sign sprite into the overlay layer. textContent only — never
   // innerHTML — so a visitor can't inject markup into the wall.
-  // Grid preview is truncated with "…"; full text is stored in a data attr
-  // so the view modal can show the real message.
+  // The preview is cut to 2 lines with "…" (see fitPreview); the view modal
+  // shows the full message from `placed`.
   function renderSign(sign) {
     if (placed.has(cellKey(sign.gx, sign.gy))) return; // cell already taken
     var pos = cellCenterPct(sign.gx, sign.gy);
@@ -191,17 +207,11 @@
 
     var text = document.createElement("span");
     text.className = "sign-text";
-    var preview = truncatePreview(sign.text, PREVIEW_CHARS);
-    // Use a zero-width non-joiner so screen-reader spelling doesn't jumble,
-    // but visual "…" signals truncation.
-    text.textContent = preview;
-    // Store the full text for the view modal; truncated=exact original when
-    // no ellipsis was added, so view always shows full message.
-    text.setAttribute("data-full-text", sign.text);
     board.appendChild(text);
 
     el.appendChild(board);
     overlayEl.appendChild(el);
+    fitPreview(text, sign.text); // after appending: it has to measure the sign
 
     placed.set(cellKey(sign.gx, sign.gy), {
       id: sign.id,
@@ -296,9 +306,9 @@
 
   // ---- click surface ----------------------------------------------------
   // ONE listener on the wall container (not per cell) — keeps 50+ signs and
-  // 96 blocks cheap and stress-test-clean. The overlay layer has
-  // pointer-events:none in CSS so clicks pass through to this surface even
-  // when a sign sprite sits under the cursor.
+  // 96 blocks cheap and stress-test-clean. Clicks on a sign bubble up to
+  // here; clicks on empty squares pass through the overlay layer, which has
+  // pointer-events:none in CSS.
   wallEl.addEventListener("click", function (e) {
     if (!window.sb) return; // disabled (unconfigured) -> ignore clicks
     if (fetching) return;   // still loading -> ignore
@@ -644,6 +654,10 @@
     if (!panel.hidden) fetchSigns();
   });
   wallObserver.observe(panel, { attributes: true, attributeFilter: ["hidden"] });
+
+  // Rotating a phone resizes the squares; a late web font changes text width.
+  window.addEventListener("resize", fitAllPreviews);
+  if (document.fonts) document.fonts.addEventListener("loadingdone", fitAllPreviews);
 
   // Initial state while the panel has never been opened: nothing rendered,
   // no cross-origin fetch fired for visitors who never open the guestbook.
