@@ -28,9 +28,11 @@
   // enterSite). Curated, not exhaustive — kept tight on purpose.
   //
   // What's warmed here vs. left to lazy-load:
-  //   - corkBoard.webp / shatteredGlass.webp: <img class="full-img"> panels
-  //     whose entire content is one big image shown the moment the panel
-  //     opens. Warming here makes those panels instant.
+  //   - shatteredGlass.webp: an <img class="full-img"> panel whose entire
+  //     content is one big image shown the moment the panel opens. Warming
+  //     here makes that panel instant.
+  //   - corkBoard.jpg is the full-quality original (3.4 MB), so it is NOT
+  //     warmed: it only downloads when the board panel is opened.
   //   - All other panel thumbnails already have loading="lazy" + a fixed
   //     aspect-ratio slot (CSS .panel-thumb), so they fetch as the user
   //     scrolls and don't shift layout. Warming them on enterSite was
@@ -39,7 +41,6 @@
   //   - The About portrait (fred01.jpg) is also a small 220px box fetched
   //     on first visit to the About panel; not worth warming either.
   var PRELOAD_IMAGES = [
-    "assets/misc/corkBoard.webp",
     "assets/art/shatteredGlass.webp"
   ];
 
@@ -318,8 +319,8 @@ var sfxZoomOut = new Audio("assets/sfx/clickCamera.wav");
 
     // Preload a curated subset of images so visiting common panels feels
     // instant. We warm the browser cache with `new Image()` (no DOM insert)
-    // for: the two full-size panel images (corkboard, shattered glass — shown
-    // big the moment their panel opens), the about photo, and the first few
+    // for: the full-size shattered glass panel image (shown big the moment
+    // its panel opens), the about photo, and the first few
     // art thumbnails (top of the drawings grid, which uses loading="lazy" so
     // it would otherwise fetch on first open). The rest stay lazy. Tunable
     // via PRELOAD_IMAGES below.

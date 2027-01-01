@@ -85,7 +85,9 @@ python tools/optimize_images.py --input assets/art --output .
 python tools/optimize_images.py --input assets/art --output thumbs --max-size 480
 ```
 
-Then copy an existing `<img class="panel-thumb">` line in `index.html` and change the filename in both attributes. Captions in `script.js` stay keyed by the `.jpg` name.
+Then move the original out of the repo (keep your own copy, or put it in `_orig_backup/`, which git ignores), so only the small WebP versions get committed.
+
+After that, copy an existing `<img class="panel-thumb">` line in `index.html` and change the filename in both attributes. Captions in `script.js` stay keyed by the `.jpg` name.
 
 ## Running locally
 
